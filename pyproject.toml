@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-plotweaver"
+dynamic = ["version"]
+description = "Plotweaver speech-to-text and text-to-speech for Pipecat, for Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Shola Jegede" }]
+keywords = ["pipecat", "voice", "agents", "speech", "tts", "stt", "african-languages", "yoruba", "hausa", "igbo", "pidgin", "plotweaver"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = ["pipecat-ai>=1.18.0,<2", "certifi"]
+
+[project.optional-dependencies]
+examples = ["pipecat-ai[openai,silero,websocket,webrtc,runner]>=1.18.0,<2", "python-dotenv>=1.0", "certifi"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11,<2", "python-dotenv>=1.0", "certifi"]
+
+[project.urls]
+Documentation = "https://app.plotweaver.app/docs"
+Source = "https://github.com/sholajegede/pipecat-plotweaver"
+Changelog = "https://github.com/sholajegede/pipecat-plotweaver/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/pipecat_plotweaver/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_plotweaver"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.mypy]
+packages = ["pipecat_plotweaver"]
+mypy_path = "src"
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pipecat_plotweaver"]
